@@ -2812,4 +2812,51 @@ var P360Listen=(function(){
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}
 </script>
-<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("feedList").innerHTML='<article><h2>Fachin diz que indicação ao STF cabe ao presidente</h2><p>O presidente do STF afirmou que compete ao Senado analisar a indicação presidencial.</p><p>29/11/2026 · Folha de S.Paulo</p><a href="/noticias2/politica-29-nov-2026.html">Ler notícia</a></article>';document.getElementById("geoList").innerHTML='<article><h2>Espanha realiza eleição parlamentar</h2><p>Dados preliminares do Ministério do Interior indicaram participação de 68,1% às 18h de 29 de novembro.</p><p>29/11/2026 · Reuters / Portal do Holanda</p><a href="/noticias2/geopolitica-29-nov-2026.html">Ler notícia</a></article>';});</script></body></html>
+
+<script>
+// Notícias em formato editorial: resumo autoral com atribuição clara à fonte.
+// O botão de áudio usa SpeechSynthesis do navegador/dispositivo; não há voz gravada ou serviço pago.
+(function(){
+  const newArticles = {
+    'politica-fachin-29nov': {
+      source: 'Folha de S.Paulo', date: '29 nov 2026',
+      url: 'https://www1.folha.uol.com.br/poder/2026/11/fachin-diz-que-nao-cabe-a-ele-indicar-nome-para-o-stf-e-que-senado-deve-analisar-escolha-de-lula.shtml',
+      title: 'Fachin afirma que indicação ao STF cabe ao presidente e que Senado deve analisar a escolha',
+      body: [
+        'Segundo a Folha de S.Paulo, o presidente do Supremo Tribunal Federal, Edson Fachin, afirmou que a escolha de um indicado para ocupar uma vaga na Corte é atribuição do presidente da República. A declaração também ressalta que a indicação precisa passar pela análise do Senado Federal.',
+        'Na prática, o processo envolve duas etapas institucionais: o presidente formaliza a indicação e o Senado realiza a análise prevista na Constituição, incluindo a sabatina e a votação. A manifestação de Fachin trata da divisão de responsabilidades entre os Poderes, sem substituir os procedimentos legais.',
+        'Esta notícia é um resumo em linguagem própria, elaborado com base na reportagem indicada. Para consultar o contexto completo e eventuais atualizações, acesse a publicação original da Folha de S.Paulo.'
+      ]
+    },
+    'geo-espanha-eleicao-29nov': {
+      source: 'Portal do Holanda / dados preliminares do Ministério do Interior da Espanha', date: '29 nov 2026',
+      url: 'https://www.portaldoholanda.com.br/mundo',
+      title: 'Espanha: participação eleitoral chega a 68,1% no balanço divulgado às 18h',
+      body: [
+        'De acordo com os dados preliminares do Ministério do Interior da Espanha, citados na cobertura do Portal do Holanda, a participação na votação chegou a 68,1% às 18h de 29 de novembro.',
+        'O percentual é um retrato parcial da participação até aquele horário e não deve ser confundido com o resultado final da eleição. Os números podem ser atualizados após o encerramento da votação e a consolidação da apuração.',
+        'Este texto resume as informações disponíveis na referência indicada. Para acompanhar a divulgação oficial, consulte os comunicados do Ministério do Interior da Espanha e a cobertura original do Portal do Holanda.'
+      ]
+    }
+  };
+  Object.keys(newArticles).forEach(id => { articles[id] = newArticles[id]; });
+  function card(id, a, geo){
+    const el=document.createElement('article');
+    el.className='feed-card'; el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    el.dataset.id=id;
+    const label=geo?'Geopolítica':'Política';
+    el.innerHTML='<div class="fc-top"><div class="fc-avatar" style="background:var(--tiffany)">'+(geo?'🌍':'🏛️')+'</div><span class="fc-cand">'+label+'</span><span class="fc-dot"></span><span class="fc-time">'+a.date+'</span></div><p class="fc-headline">'+a.title+'</p><div class="fc-bottom"><span class="fc-source">● '+a.source+'</span><span class="fc-link">ler notícia ↗</span></div>';
+    el.addEventListener('click',()=>openArticle(id));
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArticle(id);}});
+    return el;
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    const feed=document.getElementById('feedList');
+    const geo=document.getElementById('geoList');
+    if(feed)feed.prepend(card('politica-fachin-29nov',newArticles['politica-fachin-29nov'],false));
+    if(geo)geo.prepend(card('geo-espanha-eleicao-29nov',newArticles['geo-espanha-eleicao-29nov'],true));
+  });
+})();
+</script>
+
+</body></html>

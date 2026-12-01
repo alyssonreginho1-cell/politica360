@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:urlset xmlns:ns0="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <ns0:url><ns0:loc>https://politica360.net.br/</ns0:loc></ns0:url>
-  <ns0:url><ns0:loc>https://politica360.net.br/instalar.html</ns0:loc></ns0:url>
-  <ns0:url><ns0:loc>https://politica360.net.br/politica-editorial.html</ns0:loc></ns0:url>
-  <ns0:url><ns0:loc>https://politica360.net.br/privacidade.html</ns0:loc></ns0:url>
-<ns0:url><ns0:loc>https://politica360.net.br/noticias2/politica-29-nov-2026.html</ns0:loc></ns0:url><ns0:url><ns0:loc>https://politica360.net.br/noticias2/geopolitica-29-nov-2026.html</ns0:loc></ns0:url></ns0:urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://politica360.net.br/</loc></url>
+  <url><loc>https://politica360.net.br/instalar.html</loc></url>
+  <url><loc>https://politica360.net.br/politica-editorial.html</loc></url>
+  <url><loc>https://politica360.net.br/privacidade.html</loc></url>
+<url><loc>https://politica360.net.br/noticias2/politica-29-nov-2026.html</loc></url><url><loc>https://politica360.net.br/noticias2/geopolitica-29-nov-2026.html</loc></url><url><loc>https://politica360.net.br/noticias2/politica-fachin-29nov-2026.html</loc></url><url><loc>https://politica360.net.br/noticias2/geopolitica-espanha-29nov-2026.html</loc></url></urlset>
