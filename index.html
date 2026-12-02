@@ -2820,7 +2820,7 @@ var P360Listen=(function(){
     var r=_s(id,fr);
     try{
       var v=document.getElementById('articleView'),a=articles[id]||{};
-      P360Listen.mount({before:v.querySelector('.article-body'),title:v.querySelector('.article-title'),intro:'Fonte: '+(a.source||'')+', '+(a.date||''),paras:v.querySelectorAll('.article-body p')});
+      P360Listen.mount({before:v.querySelector('.article-title'),title:v.querySelector('.article-title'),intro:'Segundo '+(a.source||'a fonte original')+', publicado em '+(a.date||'')+'.',paras:v.querySelectorAll('.article-body p')});
     }catch(e){}
     return r;
   };
@@ -2846,95 +2846,73 @@ var P360Listen=(function(){
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}
 </script>
 
-<script>
-// Notícias em formato editorial: resumo autoral com atribuição clara à fonte.
-// O botão de áudio usa SpeechSynthesis do navegador/dispositivo; não há voz gravada ou serviço pago.
-(function(){
-  const newArticles = {
-    'politica-fachin-29nov': {
-      source: 'Folha de S.Paulo', date: '29 nov 2026',
-      url: 'https://www1.folha.uol.com.br/poder/2026/11/fachin-diz-que-nao-cabe-a-ele-indicar-nome-para-o-stf-e-que-senado-deve-analisar-escolha-de-lula.shtml',
-      title: 'Fachin afirma que indicação ao STF cabe ao presidente e que Senado deve analisar a escolha',
-      body: [
-        'Segundo a Folha de S.Paulo, o presidente do Supremo Tribunal Federal, Edson Fachin, afirmou que a escolha de um indicado para ocupar uma vaga na Corte é atribuição do presidente da República. A declaração também ressalta que a indicação precisa passar pela análise do Senado Federal.',
-        'Na prática, o processo envolve duas etapas institucionais: o presidente formaliza a indicação e o Senado realiza a análise prevista na Constituição, incluindo a sabatina e a votação. A manifestação de Fachin trata da divisão de responsabilidades entre os Poderes, sem substituir os procedimentos legais.',
-        'Esta notícia é um resumo em linguagem própria, elaborado com base na reportagem indicada. Para consultar o contexto completo e eventuais atualizações, acesse a publicação original da Folha de S.Paulo.'
-      ]
-    },
-    'geo-espanha-eleicao-29nov': {
-      source: 'Portal do Holanda / dados preliminares do Ministério do Interior da Espanha', date: '29 nov 2026',
-      url: 'https://www.portaldoholanda.com.br/mundo',
-      title: 'Espanha: participação eleitoral chega a 68,1% no balanço divulgado às 18h',
-      body: [
-        'De acordo com os dados preliminares do Ministério do Interior da Espanha, citados na cobertura do Portal do Holanda, a participação na votação chegou a 68,1% às 18h de 29 de novembro.',
-        'O percentual é um retrato parcial da participação até aquele horário e não deve ser confundido com o resultado final da eleição. Os números podem ser atualizados após o encerramento da votação e a consolidação da apuração.',
-        'Este texto resume as informações disponíveis na referência indicada. Para acompanhar a divulgação oficial, consulte os comunicados do Ministério do Interior da Espanha e a cobertura original do Portal do Holanda.'
-      ]
-    }
-  };
-  Object.keys(newArticles).forEach(id => { articles[id] = newArticles[id]; });
-  function card(id, a, geo){
-    const el=document.createElement('article');
-    el.className='feed-card'; el.setAttribute('role','button'); el.setAttribute('tabindex','0');
-    el.dataset.id=id;
-    const label=geo?'Geopolítica':'Política';
-    el.innerHTML='<div class="fc-top"><div class="fc-avatar" style="background:var(--tiffany)">'+(geo?'🌍':'🏛️')+'</div><span class="fc-cand">'+label+'</span><span class="fc-dot"></span><span class="fc-time">'+a.date+'</span></div><p class="fc-headline">'+a.title+'</p><div class="fc-bottom"><span class="fc-source">● '+a.source+'</span><span class="fc-link">ler notícia ↗</span></div>';
-    el.addEventListener('click',()=>openArticle(id));
-    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArticle(id);}});
-    return el;
-  }
-  document.addEventListener('DOMContentLoaded',function(){
-    const feed=document.getElementById('feedList');
-    const geo=document.getElementById('geoList');
-    if(feed)feed.prepend(card('politica-fachin-29nov',newArticles['politica-fachin-29nov'],false));
-    if(geo)geo.prepend(card('geo-espanha-eleicao-29nov',newArticles['geo-espanha-eleicao-29nov'],true));
-  });
-})();
-</script>
+
 
 
 <script>
 (function(){
+  // Matérias autorais, desenvolvidas a partir das reportagens indicadas.
+  // O clique abre a leitura dentro do Política 360º; o link externo fica no fim da matéria.
   const stories={
     'p360-bigtechs-02dez':{source:'CNN Brasil',date:'2 dez 2026',url:'https://www.cnnbrasil.com.br/politica/pl-das-big-techs-divide-entidades-sobre-impactos-da-regulacao/',title:'PL das big techs divide entidades sobre impactos da regulação',body:[
-      'A proposta do governo federal para regular economicamente grandes plataformas digitais pode ser votada pela Câmara dos Deputados nesta quarta-feira (2). Segundo a CNN Brasil, o projeto divide representantes do setor produtivo, organizações da sociedade civil e empresas de tecnologia sobre os efeitos da nova regulação.',
-      'O PL 4.675/2025 prevê uma estrutura específica no Conselho Administrativo de Defesa Econômica (Cade) para acompanhar mercados digitais e impor obrigações especiais a empresas consideradas de relevância sistêmica. Entre os pontos de debate estão a atuação preventiva do órgão, os possíveis efeitos sobre investimentos e a velocidade da tramitação.',
-      'Entidades favoráveis afirmam que regras antecipadas podem reduzir práticas anticoncorrenciais e ampliar a concorrência. Críticos temem aumento de custos, insegurança regulatória e poderes excessivos do Estado. O relator, deputado Aliel Machado, afirma que o texto foi debatido e que o novo parecer busca resguardar a liberdade de expressão. A votação ainda depende da pauta do plenário.'
+      'Segundo a CNN Brasil, a Câmara dos Deputados pode votar nesta quarta-feira (2) o Projeto de Lei 4.675/2025, conhecido como PL das big techs. A proposta trata da regulação econômica de grandes plataformas digitais e divide representantes do setor produtivo, organizações da sociedade civil e empresas de tecnologia.',
+      'O projeto prevê a criação de uma superintendência especializada em mercados digitais dentro do Conselho Administrativo de Defesa Econômica (Cade). A estrutura teria a função de acompanhar empresas classificadas como agentes de relevância sistêmica e estabelecer obrigações específicas para prevenir práticas que prejudiquem a concorrência.',
+      'Um dos pontos centrais é a possibilidade de atuação preventiva, chamada de regulação ex ante. Na prática, o Cade poderia estabelecer determinadas obrigações antes que uma conduta anticoncorrencial produza efeitos. Entidades favoráveis afirmam que esse instrumento pode ser importante em mercados digitais, nos quais poucas plataformas concentram usuários, dados e serviços.',
+      'As críticas se concentram no alcance dos poderes do órgão, nos custos de cumprimento das regras e no risco de insegurança jurídica. Representantes de institutos contrários à proposta dizem que a mudança pode alterar profundamente o papel do Cade. Já entidades favoráveis argumentam que a regulação pode abrir espaço para concorrentes e reduzir a concentração econômica.',
+      'O texto também passou por mudanças durante a negociação política. O relator, deputado Aliel Machado (PV-PR), apresentou uma nova versão do parecer após conversas com setores e lideranças partidárias. Segundo a reportagem, a discussão inclui salvaguardas relacionadas à liberdade de expressão e à atuação das plataformas.',
+      'A votação ainda depende da pauta do plenário. Se a Câmara aprovar o projeto, a proposta seguirá para análise do Senado. Portanto, a expectativa de votação nesta quarta-feira não deve ser confundida com aprovação definitiva ou com regras já em vigor.',
+      'O que está em jogo é como o Brasil pretende equilibrar concorrência, inovação, liberdade econômica e fiscalização das maiores empresas digitais. O resultado do debate poderá afetar plataformas, anunciantes, pequenos negócios e consumidores.'
     ]},
     'p360-pec-maioridade-02dez':{source:'CNN Brasil',date:'2 dez 2026',url:'https://www.cnnbrasil.com.br/politica/relator-deve-apresentar-parecer-da-pec-da-maioridade-nesta-quarta-feira-2/',title:'Relator deve apresentar parecer da PEC da Maioridade nesta quarta-feira',body:[
-      'O deputado Mendonça Filho, relator da proposta que discute reduzir a maioridade penal de 18 para 16 anos, deve apresentar seu parecer nesta quarta-feira (2), em reunião da comissão especial da Câmara, marcada para as 14h30, segundo a CNN Brasil.',
-      'O principal impasse é definir se a mudança valeria para todos os crimes ou apenas para crimes hediondos. O governo defende limitar a redução a delitos graves, enquanto integrantes da oposição defendem uma regra mais ampla.',
-      'Para ser aprovada no plenário, uma PEC precisa de pelo menos 308 votos favoráveis em dois turnos na Câmara. Se passar, seguirá ao Senado. A apresentação do parecer não significa aprovação da proposta: o texto ainda precisa cumprir as etapas de votação.'
+      'Segundo a CNN Brasil, o deputado Mendonça Filho, relator da proposta que discute a redução da maioridade penal de 18 para 16 anos, deve apresentar seu parecer nesta quarta-feira (2), em reunião da comissão especial da Câmara dos Deputados.',
+      'O debate envolve o alcance de uma eventual mudança constitucional. Uma das questões em discussão é se a redução seria aplicada a todos os crimes ou se ficaria restrita a delitos considerados mais graves, como os crimes hediondos. As posições de governo e oposição divergem sobre esse ponto.',
+      'A apresentação do parecer é uma etapa do processo legislativo, não uma decisão final. Depois da leitura, o texto ainda pode receber pedidos de vista, alterações e votação na comissão, conforme o andamento dos trabalhos parlamentares.',
+      'Por se tratar de uma Proposta de Emenda à Constituição, a matéria exige quórum qualificado: são necessários ao menos três quintos dos votos dos deputados, em dois turnos, para aprovação na Câmara. Se passar, ainda terá de ser analisada pelo Senado, também em dois turnos.',
+      'A discussão envolve consequências jurídicas, políticas e sociais. Mudanças na responsabilização de adolescentes exigem debate sobre segurança pública, sistema socioeducativo, prevenção da violência e capacidade de reintegração social.',
+      'O próximo passo depende do conteúdo do parecer e da decisão dos integrantes da comissão. Até que as etapas constitucionais sejam concluídas, a regra geral permanece inalterada.'
     ]},
     'p360-lula-centrao-02dez':{source:'CNN Brasil',date:'2 dez 2026',url:'https://www.cnnbrasil.com.br/politica/lula-da-inicio-a-reunioes-com-centrao-para-discutir-espaco-na-esplanada/',title:'Lula inicia conversas com o Centrão sobre espaço na Esplanada',body:[
-      'O presidente Luiz Inácio Lula da Silva iniciou conversas com partidos do Centrão para discutir a composição política do próximo governo e a distribuição de espaços na Esplanada dos Ministérios, de acordo com a CNN Brasil.',
-      'As tratativas ocorrem antes do início do novo mandato e envolvem a construção de apoio parlamentar para a agenda do Executivo. A negociação de ministérios costuma fazer parte da articulação entre o Palácio do Planalto e as bancadas que podem integrar a base governista.',
-      'Até a publicação da reportagem, as conversas estavam em andamento. Portanto, nomes, pastas e acordos mencionados no noticiário devem ser tratados como negociação, não como nomeações oficialmente confirmadas.'
+      'Segundo a CNN Brasil, o presidente Luiz Inácio Lula da Silva iniciou conversas com partidos do Centrão para discutir a composição política do próximo governo e a distribuição de espaços na Esplanada dos Ministérios.',
+      'As tratativas fazem parte da articulação para construir apoio parlamentar e organizar a base política do Executivo. Em governos de coalizão, a composição ministerial costuma envolver negociações com partidos que podem apoiar votações prioritárias no Congresso.',
+      'A discussão sobre espaço na Esplanada não significa, por si só, que nomes tenham sido oficialmente escolhidos. É necessário distinguir conversas políticas, indicações partidárias e nomeações formalizadas pelo presidente.',
+      'A negociação também pode envolver o peso de cada bancada, a participação dos partidos em votações e a definição de prioridades para o próximo período de governo. Esses acordos costumam avançar em etapas e podem mudar durante as conversas.',
+      'O cenário permanece em construção. Até que haja anúncio oficial, eventuais nomes ou pastas mencionados nas negociações devem ser tratados como possibilidades, e não como decisões confirmadas.'
     ]},
-    'p360-pib-02dez':{source:'Reuters',date:'2 dez 2026',url:'https://www.reuters.com/world/americas/brazil-economy-contracts-first-time-since-2021-high-rates-hit-demand-2026-12-02/',title:'Economia brasileira recua 0,4% no terceiro trimestre, aponta IBGE',body:[
-      'A economia brasileira encolheu 0,4% no terceiro trimestre de 2026 em comparação com os três meses anteriores, na primeira queda trimestral desde 2021, segundo dados do IBGE divulgados nesta quarta-feira e reportados pela Reuters.',
-      'O resultado ficou abaixo da expectativa de queda de 0,3% reunida pela Reuters. Em relação ao mesmo período do ano anterior, o Produto Interno Bruto avançou 1,1%. A reportagem atribui parte da desaceleração aos juros elevados, que pesaram sobre o investimento e o consumo das famílias.',
-      'O setor de serviços recuou 0,4%, enquanto a indústria avançou 1% e a agropecuária cresceu 0,6%. O consumo das famílias caiu 0,1% e os investimentos tiveram retração de 0,7%. Os números mostram perda de ritmo, mas não significam, isoladamente, que a economia esteja em recessão técnica anual.'
+    'p360-pib-02dez':{source:'Reuters, com dados do IBGE',date:'2 dez 2026',url:'https://www.reuters.com/world/americas/brazil-economy-contracts-first-time-since-2021-high-rates-hit-demand-2026-12-02/',title:'Economia brasileira recua 0,4% no terceiro trimestre, aponta IBGE',body:[
+      'Segundo a Reuters, com base nos dados divulgados pelo Instituto Brasileiro de Geografia e Estatística (IBGE), o Produto Interno Bruto (PIB) do Brasil caiu 0,4% no terceiro trimestre de 2026 em comparação com o trimestre anterior. O resultado representa a primeira contração trimestral desde 2021.',
+      'Na comparação com o mesmo período do ano anterior, a economia ainda registrou crescimento de 1,1%. Isso mostra por que é importante observar diferentes bases de comparação: uma queda frente ao trimestre imediatamente anterior não significa automaticamente que a atividade econômica esteja em recessão anual.',
+      'Entre os componentes divulgados, os serviços recuaram 0,4%, enquanto a indústria avançou 1% e a agropecuária cresceu 0,6%. O consumo das famílias caiu 0,1% e os investimentos tiveram retração de 0,7%, segundo os números reportados.',
+      'A reportagem relaciona a perda de ritmo aos juros elevados, que encarecem o crédito e podem reduzir decisões de consumo e investimento. Empresas tendem a rever planos quando o custo de financiamento aumenta, enquanto famílias podem adiar compras parceladas.',
+      'Os dados do PIB são acompanhados pelo governo, pelo Banco Central, por empresas e pelo mercado porque ajudam a avaliar o ritmo da atividade e as condições para decisões econômicas. Ainda assim, um único trimestre não define sozinho a trajetória dos próximos meses.',
+      'O próximo passo será observar os indicadores seguintes, a evolução dos juros, do emprego, da renda e do consumo. Esses fatores ajudarão a indicar se a desaceleração foi pontual ou se continuará afetando a economia.'
     ]},
-    'p360-ucrania-marnegro-27nov':{source:'Monumental News / Reuters',date:'27 nov 2026',url:'https://monumentalnews.com.br/news/ucrania-propoe-cessar-fogo-no-mar-negro-para-proteger-exportacoes-de-alimentos-1380',title:'Ucrânia propõe cessar-fogo no Mar Negro para proteger exportações',body:[
-      'A Ucrânia apresentou uma proposta de cessar-fogo no Mar Negro com o objetivo de proteger rotas usadas para exportar alimentos. A iniciativa, divulgada pela Monumental News, envolve esforços diplomáticos de Índia, Turquia e Egito.',
-      'A segurança marítima é estratégica para o escoamento de grãos e outros produtos agrícolas ucranianos. Interrupções no tráfego podem elevar custos de transporte, afetar contratos e pressionar os preços internacionais de alimentos.',
-      'A proposta depende de uma resposta russa e de mecanismos que permitam monitorar o cumprimento de qualquer trégua. Até a publicação citada, não havia confirmação de acordo entre os governos envolvidos.'
+    'p360-ucrania-marnegro-27nov':{source:'Monumental News, com referência à cobertura internacional',date:'27 nov 2026',url:'https://monumentalnews.com.br/news/ucrania-propoe-cessar-fogo-no-mar-negro-para-proteger-exportacoes-de-alimentos-1380',title:'Ucrânia propõe cessar-fogo no Mar Negro para proteger exportações',body:[
+      'Segundo a Monumental News, a Ucrânia apresentou uma proposta de cessar-fogo no Mar Negro com o objetivo de proteger rotas marítimas utilizadas para exportar alimentos. A iniciativa foi associada a esforços diplomáticos envolvendo países como Índia, Turquia e Egito.',
+      'O Mar Negro é estratégico para a economia ucraniana porque permite o escoamento de grãos e outros produtos agrícolas para mercados internacionais. Quando a navegação fica ameaçada, navios podem enfrentar riscos maiores, seguros mais caros e atrasos nas entregas.',
+      'A segurança dessas rotas também tem impacto além da região. A Ucrânia é um importante fornecedor de produtos agrícolas, e interrupções prolongadas podem pressionar custos logísticos e afetar países que dependem de importações de alimentos.',
+      'Uma proposta de cessar-fogo, porém, depende da aceitação das partes envolvidas e de mecanismos capazes de acompanhar o cumprimento dos compromissos. Sem fiscalização e garantias de segurança, um anúncio diplomático não assegura que a navegação ficará protegida.',
+      'Até a publicação indicada, a proposta não equivalia a um acordo confirmado entre os governos russo e ucraniano. O desenvolvimento da iniciativa dependeria das respostas diplomáticas e das condições militares no entorno do Mar Negro.'
     ]},
     'p360-macron-carne-26nov':{source:'Monumental News',date:'26 nov 2026',url:'https://monumentalnews.com.br/editoria/geopolitica',title:'Declaração de Macron sobre carne brasileira amplia tensão comercial',body:[
-      'Uma declaração do presidente francês Emmanuel Macron sobre a carne brasileira provocou reação de representantes do agronegócio e autoridades brasileiras, segundo a cobertura da Monumental News em 26 de novembro.',
-      'O episódio ocorre em meio às divergências entre França e Brasil sobre padrões sanitários, fiscalização de importações e o acordo comercial entre União Europeia e Mercosul. O debate tem dimensão econômica porque o mercado europeu é relevante para exportadores brasileiros.',
-      'A discussão também envolve política comercial e diplomacia: críticas públicas podem aumentar a pressão por inspeções e respostas institucionais. A reportagem registra as posições dos envolvidos, mas não representa uma decisão formal de bloqueio às importações.'
+      'Segundo a cobertura da Monumental News, uma declaração do presidente francês Emmanuel Macron sobre a carne brasileira provocou reação de representantes do agronegócio e reacendeu divergências entre Brasil e França.',
+      'O episódio ocorre em meio a discussões sobre padrões sanitários, fiscalização de produtos importados e o acordo comercial entre União Europeia e Mercosul. A França tem sido uma das vozes críticas a aspectos do acordo, especialmente em temas ligados à agricultura e às exigências ambientais.',
+      'Para o Brasil, o mercado europeu é relevante para diferentes cadeias exportadoras. Declarações políticas e mudanças nas regras de importação podem influenciar expectativas de produtores, frigoríficos e negociadores comerciais.',
+      'É importante separar declarações públicas de decisões administrativas. Uma crítica ou manifestação política não representa automaticamente a imposição de uma proibição de importação ou a adoção de uma nova barreira comercial.',
+      'O desdobramento dependerá de medidas oficiais, de eventuais negociações diplomáticas e das regras sanitárias aplicadas pelas autoridades europeias. O tema também pode repercutir nas conversas entre União Europeia e Mercosul.'
+    ]},
+    'p360-russia-kyiv-26nov':{source:'Reuters, reproduzida pelo Investing.com',date:'26 nov 2026',url:'https://br.investing.com/news/world-news/4',title:'Ataque russo com mísseis balísticos atinge Kiev e deixa feridos',body:[
+      'Segundo informações atribuídas à Reuters e reproduzidas pelo Investing.com, um ataque russo com mísseis balísticos atingiu Kiev durante a madrugada de 26 de novembro. O balanço divulgado na referência apontava sete pessoas feridas.',
+      'Ataques contra a capital ucraniana mantêm a população sob risco e exigem respostas das equipes de emergência e das autoridades locais. Além das vítimas, episódios desse tipo podem provocar danos a edifícios e serviços essenciais.',
+      'Kiev tem importância política e simbólica para a Ucrânia. A continuidade de ataques à capital também influencia a percepção sobre a segurança do país e sobre as condições para negociações diplomáticas.',
+      'O episódio deve ser entendido dentro do contexto mais amplo da guerra entre Rússia e Ucrânia, que envolve ataques de longo alcance, defesa aérea, infraestrutura e disputas territoriais. Um ataque isolado não permite concluir que houve mudança decisiva na linha de frente.',
+      'As informações disponíveis na referência citada registram o ataque e o número de feridos naquele momento. Novos balanços e detalhes podem ser divulgados posteriormente pelas autoridades e por agências de notícias.'
     ]},
     'p360-trump-brasil-tarifas-25nov':{source:'Monumental News',date:'25 nov 2026',url:'https://monumentalnews.com.br/editoria/geopolitica',title:'Pressão comercial dos EUA coloca Embraer e açúcar no centro do debate',body:[
-      'A relação comercial entre Brasil e Estados Unidos voltou ao centro do debate após notícias sobre possíveis tarifas adicionais envolvendo produtos brasileiros, entre eles açúcar e itens ligados à indústria aeronáutica, de acordo com a cobertura da Monumental News em 25 de novembro.',
-      'A disputa se soma a medidas e ameaças comerciais que afetam setores exportadores e a discussões sobre restrições tecnológicas. Empresas e autoridades acompanham o risco de custos maiores e de mudanças nas condições de acesso ao mercado norte-americano.',
-      'A reportagem descreve uma proposta e uma escalada de pressão, não uma tarifa já aplicada de forma definitiva a todos os produtos citados. A evolução depende de decisões oficiais do governo dos Estados Unidos e de eventuais respostas brasileiras.'
-    ]},
-    'p360-russia-kyiv-26nov':{source:'Reuters / Investing.com',date:'26 nov 2026',url:'https://br.investing.com/news/world-news/4',title:'Ataque russo com mísseis balísticos atinge Kiev e deixa feridos',body:[
-      'Forças russas lançaram mísseis balísticos contra Kiev durante a madrugada de 26 de novembro, ferindo sete pessoas, segundo informações atribuídas à Reuters e reproduzidas pelo Investing.com.',
-      'Ataques contra a capital ucraniana mantêm a pressão sobre a infraestrutura e a população civil, além de dificultarem as perspectivas de negociações para interromper a guerra. Autoridades locais relataram danos e atendimento aos feridos.',
-      'O episódio integra uma sequência de ataques e respostas militares entre Rússia e Ucrânia. A informação disponível na referência citada não permite concluir que tenha ocorrido mudança territorial ou avanço decisivo no conflito.'
+      'Segundo a cobertura da Monumental News em 25 de novembro, a relação comercial entre Brasil e Estados Unidos voltou ao centro do debate diante de notícias sobre possíveis tarifas adicionais envolvendo produtos brasileiros, com reflexos para setores exportadores.',
+      'A discussão é relevante porque os Estados Unidos são um parceiro comercial importante para empresas brasileiras. Alterações tarifárias podem elevar custos, reduzir competitividade e levar exportadores a rever contratos e estratégias de mercado.',
+      'Setores como o de açúcar e a indústria aeronáutica acompanham com atenção as decisões de Washington. No caso de empresas com cadeias globais, tarifas e restrições podem afetar fornecedores, compradores e planejamento de produção.',
+      'A disputa comercial também tem dimensão diplomática. Medidas de um país podem provocar consultas, negociações ou respostas do outro, ampliando o impacto para além das empresas diretamente atingidas.',
+      'A notícia citada trata de pressão e possibilidades em discussão, não de uma tarifa universal já aplicada de forma definitiva a todos os produtos mencionados. A confirmação depende de atos oficiais e de comunicados das autoridades responsáveis.'
     ]}
   };
   window.articles=Object.assign(window.articles||{},stories);
@@ -2943,8 +2921,10 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   if(mid){
     mid.innerHTML='';
     const hero=document.createElement('article');hero.className='p360-hero';
-    hero.innerHTML='<div class="p360-hero-copy"><div class="p360-eyebrow">Destaque · Política · 2 de dezembro de 2026</div><h2>'+stories['p360-bigtechs-02dez'].title+'</h2><p>Projeto de regulação econômica das grandes plataformas pode ir a voto na Câmara. Entidades divergem sobre concorrência, inovação, liberdade de expressão e poderes do Cade.</p><div class="p360-hero-meta">CNN BRASIL · ATUALIZADO ÀS 7H38</div><button class="p360-read" type="button">Ler notícia completa ↗</button></div><div class="p360-hero-img" role="img" aria-label="Imagem ilustrativa sobre tecnologia e redes digitais" style="background-image:url(https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85)"></div>';
+    hero.innerHTML='<div class="p360-hero-copy"><div class="p360-eyebrow">Destaque · Política · 2 de dezembro de 2026</div><h2></h2><p>Projeto de regulação econômica das grandes plataformas pode ir a voto na Câmara. Entidades divergem sobre concorrência, inovação, liberdade de expressão e poderes do Cade.</p><div class="p360-hero-meta">CNN BRASIL · 2 DEZ 2026</div><button class="p360-read" type="button">Ler notícia completa ↗</button></div><div class="p360-hero-img" role="img" aria-label="Imagem ilustrativa sobre tecnologia e plataformas digitais" style="background-image:url(https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85)"></div>';
+    hero.querySelector('h2').textContent=stories['p360-bigtechs-02dez'].title;
     hero.querySelector('button').addEventListener('click',()=>open('p360-bigtechs-02dez'));
+    hero.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')open('p360-bigtechs-02dez');});
     mid.appendChild(hero);
   }
   const cards=document.getElementById('latestCards');
@@ -2955,7 +2935,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
       ['p360-pec-maioridade-02dez','Política','02 DEZ','https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80','Câmara'],
       ['p360-lula-centrao-02dez','Governo','02 DEZ','https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?auto=format&fit=crop&w=900&q=80','Planalto'],
       ['p360-pib-02dez','Economia','02 DEZ','https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80','IBGE'],
-      ['p360-ucrania-marnegro-27nov','Geopolítica','27 NOV','https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80','Europa'],
+      ['p360-ucrania-marnegro-27nov','Geopolítica','27 NOV','https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80','Mar Negro'],
       ['p360-macron-carne-26nov','Geopolítica','26 NOV','https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80','Brasil–Europa'],
       ['p360-russia-kyiv-26nov','Mundo','26 NOV','https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80','Ucrânia'],
       ['p360-trump-brasil-tarifas-25nov','Geopolítica','25 NOV','https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80','Comércio exterior']
@@ -2967,8 +2947,11 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
       const label=document.createElement('div');label.className='p360-card-tag';label.textContent=tag+' · '+region;
       const title=document.createElement('h3');title.textContent=a.title;
       const desc=document.createElement('p');desc.textContent=a.body[0].slice(0,155)+'…';
-      const foot=document.createElement('div');foot.className='p360-card-foot';foot.innerHTML='<span>'+date+' · '+a.source+'</span><b>LER ↗</b>';
-      content.append(label,title,desc,foot);card.append(image,content);card.addEventListener('click',()=>open(id));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id);}});grid.appendChild(card);
+      const foot=document.createElement('div');foot.className='p360-card-foot';
+      const source=document.createElement('span');source.textContent=date+' · '+a.source;
+      const read=document.createElement('b');read.textContent='LER ↗';foot.append(source,read);
+      content.append(label,title,desc,foot);card.append(image,content);
+      card.addEventListener('click',()=>open(id));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id);}});grid.appendChild(card);
     });
   }
 })();
