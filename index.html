@@ -2916,7 +2916,16 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     ]}
   };
   window.articles=Object.assign(window.articles||{},stories);
-  function open(id){if(typeof window.openArticle==='function')window.openArticle(id);}
+  // Ponte global explícita: os cards são criados neste script, enquanto o leitor
+  // da matéria foi declarado em outro script. Sem esta ponte o clique não fazia nada.
+  window.openArticle=function(id){
+    if(!window.articles || !window.articles[id]) return;
+    if(typeof showArticle==='function'){ showArticle(id); return; }
+    if(typeof window.showArticle==='function'){ window.showArticle(id); return; }
+    var view=document.getElementById('articleView');
+    if(view){ view.innerHTML='<p>Não foi possível abrir esta notícia. Atualize a página e tente novamente.</p>'; view.style.display='block'; view.scrollIntoView({behavior:'smooth',block:'start'}); }
+  };
+  function open(id){window.openArticle(id);}
   const mid=document.getElementById('frMid');
   if(mid){
     mid.innerHTML='';
