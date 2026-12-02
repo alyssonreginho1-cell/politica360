@@ -527,6 +527,37 @@
   .reading{background:rgba(10,186,181,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(10,186,181,.16)}
 
   .in-app .install-link{display:none!important}
+
+  /* Capa atualizada: manchete principal + cards visuais estilo app esportivo */
+  #frontPage .front{display:block;margin-top:18px}
+  #frontPage .fr-left,#frontPage .fr-right{display:none}
+  #frontPage .fr-mid{padding:0;border:0;max-width:100%}
+  .p360-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:0;overflow:hidden;border-radius:18px;background:#0B2038;color:#fff;min-height:330px;box-shadow:0 10px 30px rgba(11,32,56,.16)}
+  .p360-hero-copy{padding:clamp(22px,4vw,42px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .p360-eyebrow{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#5DE0D8;margin-bottom:14px}
+  .p360-hero h2{font:700 clamp(27px,4.2vw,45px)/1.08 'Newsreader',serif;margin:0 0 14px;color:#fff}
+  .p360-hero p{font:16px/1.55 'Inter',sans-serif;color:#D5E5EA;margin:0 0 18px;max-width:650px}
+  .p360-hero-meta{font:11px 'JetBrains Mono',monospace;color:#B5CFD3;margin-bottom:18px}
+  .p360-read{background:#0ABAB5;color:#0B2038;border:0;border-radius:24px;padding:11px 18px;font:700 13px 'Inter',sans-serif;cursor:pointer}
+  .p360-hero-img{min-height:280px;background-size:cover;background-position:center;position:relative}
+  .p360-hero-img:after{content:' ';position:absolute;inset:0;background:linear-gradient(90deg,#0B2038 0%,rgba(11,32,56,.12) 55%,rgba(11,32,56,.04))}
+  #latestCards{padding:0 18px;margin:24px auto 0;max-width:1160px}
+  .p360-cards-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+  .p360-cards-head h2{font:700 22px 'Fraunces',serif;margin:0}
+  .p360-cards-head span{font:11px 'JetBrains Mono',monospace;color:var(--ink-soft)}
+  .p360-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .p360-news-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow);cursor:pointer;transition:transform .18s,border-color .18s;min-width:0}
+  .p360-news-card:hover{transform:translateY(-3px);border-color:var(--tiffany)}
+  .p360-card-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#DCEBEA}
+  .p360-card-content{padding:14px}
+  .p360-card-tag{font:700 9px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tiffany-deep)}
+  .p360-card-content h3{font:700 19px/1.2 'Newsreader',serif;margin:7px 0 8px;color:var(--ink)}
+  .p360-card-content p{font:12.5px/1.5 'Inter',sans-serif;color:var(--ink-soft);margin:0 0 11px}
+  .p360-card-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:9px;font:10px 'JetBrains Mono',monospace;color:var(--ink-soft)}
+  .p360-card-foot b{color:var(--tiffany-deep);font-weight:600}
+  @media(max-width:850px){.p360-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p360-hero{grid-template-columns:1fr}.p360-hero-img{min-height:190px;grid-row:1}.p360-hero-img:after{background:linear-gradient(0deg,rgba(11,32,56,.45),transparent)}}
+  @media(max-width:540px){.p360-card-grid{grid-template-columns:1fr}.p360-news-card{display:grid;grid-template-columns:38% 1fr}.p360-card-img{height:100%;min-height:160px;aspect-ratio:auto}.p360-card-content{padding:11px}.p360-card-content h3{font-size:17px}.p360-card-content p{font-size:11.5px}.p360-hero{border-radius:14px}.p360-hero h2{font-size:29px}}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Z83BM7FMS3"></script>
@@ -589,6 +620,7 @@
 <div id="frontPage">
 <div class="front"><aside class="fr-col fr-left"><h2 class="fr-h">Esta semana</h2><ul class="tl" id="frTl"></ul></aside><div class="fr-col fr-mid" id="frMid"></div><aside class="fr-col fr-right" id="frRight"></aside></div>
 </div>
+<div id="latestCards"></div>
 <section id="feed" style="margin-top:20px;">
 <div class="section-title">
 <h2>Agora</h2>
@@ -672,7 +704,7 @@
 </div>
 </section>
 </div>
-<footer class="note">Painel informativo e não-partidário. Atualizado em 15 de novembro de 2026. · <a href="/politica-editorial.html" style="color:#9FC0BE">Política editorial</a> · <a href="/privacidade.html" style="color:#9FC0BE">Privacidade</a> · <a class="install-link" href="/instalar.html" style="color:#9FC0BE">Instalar o aplicativo</a></footer>
+<footer class="note">Painel informativo e não-partidário. Atualizado em 2 de dezembro de 2026. · <a href="/politica-editorial.html" style="color:#9FC0BE">Política editorial</a> · <a href="/privacidade.html" style="color:#9FC0BE">Privacidade</a> · <a class="install-link" href="/instalar.html" style="color:#9FC0BE">Instalar o aplicativo</a></footer>
 <div class="bottomnav">
 <div class="bottomnav-inner">
 <button class="nav-item active" data-tab="feed">
@@ -2109,6 +2141,7 @@ const COMMENTS_HTML = '<section class="comments-box art-comments"><h2 class="ac-
     view.style.display = 'block';
     window.scrollTo({top:0, behavior:'smooth'});
   }
+  window.articles = archivedArticles;
 </script>
 <script>
   // ---- Seguir candidatos (salvo no navegador, sem precisar de login) ----
@@ -2856,6 +2889,88 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     if(feed)feed.prepend(card('politica-fachin-29nov',newArticles['politica-fachin-29nov'],false));
     if(geo)geo.prepend(card('geo-espanha-eleicao-29nov',newArticles['geo-espanha-eleicao-29nov'],true));
   });
+})();
+</script>
+
+
+<script>
+(function(){
+  const stories={
+    'p360-bigtechs-02dez':{source:'CNN Brasil',date:'2 dez 2026',url:'https://www.cnnbrasil.com.br/politica/pl-das-big-techs-divide-entidades-sobre-impactos-da-regulacao/',title:'PL das big techs divide entidades sobre impactos da regulação',body:[
+      'A proposta do governo federal para regular economicamente grandes plataformas digitais pode ser votada pela Câmara dos Deputados nesta quarta-feira (2). Segundo a CNN Brasil, o projeto divide representantes do setor produtivo, organizações da sociedade civil e empresas de tecnologia sobre os efeitos da nova regulação.',
+      'O PL 4.675/2025 prevê uma estrutura específica no Conselho Administrativo de Defesa Econômica (Cade) para acompanhar mercados digitais e impor obrigações especiais a empresas consideradas de relevância sistêmica. Entre os pontos de debate estão a atuação preventiva do órgão, os possíveis efeitos sobre investimentos e a velocidade da tramitação.',
+      'Entidades favoráveis afirmam que regras antecipadas podem reduzir práticas anticoncorrenciais e ampliar a concorrência. Críticos temem aumento de custos, insegurança regulatória e poderes excessivos do Estado. O relator, deputado Aliel Machado, afirma que o texto foi debatido e que o novo parecer busca resguardar a liberdade de expressão. A votação ainda depende da pauta do plenário.'
+    ]},
+    'p360-pec-maioridade-02dez':{source:'CNN Brasil',date:'2 dez 2026',url:'https://www.cnnbrasil.com.br/politica/relator-deve-apresentar-parecer-da-pec-da-maioridade-nesta-quarta-feira-2/',title:'Relator deve apresentar parecer da PEC da Maioridade nesta quarta-feira',body:[
+      'O deputado Mendonça Filho, relator da proposta que discute reduzir a maioridade penal de 18 para 16 anos, deve apresentar seu parecer nesta quarta-feira (2), em reunião da comissão especial da Câmara, marcada para as 14h30, segundo a CNN Brasil.',
+      'O principal impasse é definir se a mudança valeria para todos os crimes ou apenas para crimes hediondos. O governo defende limitar a redução a delitos graves, enquanto integrantes da oposição defendem uma regra mais ampla.',
+      'Para ser aprovada no plenário, uma PEC precisa de pelo menos 308 votos favoráveis em dois turnos na Câmara. Se passar, seguirá ao Senado. A apresentação do parecer não significa aprovação da proposta: o texto ainda precisa cumprir as etapas de votação.'
+    ]},
+    'p360-lula-centrao-02dez':{source:'CNN Brasil',date:'2 dez 2026',url:'https://www.cnnbrasil.com.br/politica/lula-da-inicio-a-reunioes-com-centrao-para-discutir-espaco-na-esplanada/',title:'Lula inicia conversas com o Centrão sobre espaço na Esplanada',body:[
+      'O presidente Luiz Inácio Lula da Silva iniciou conversas com partidos do Centrão para discutir a composição política do próximo governo e a distribuição de espaços na Esplanada dos Ministérios, de acordo com a CNN Brasil.',
+      'As tratativas ocorrem antes do início do novo mandato e envolvem a construção de apoio parlamentar para a agenda do Executivo. A negociação de ministérios costuma fazer parte da articulação entre o Palácio do Planalto e as bancadas que podem integrar a base governista.',
+      'Até a publicação da reportagem, as conversas estavam em andamento. Portanto, nomes, pastas e acordos mencionados no noticiário devem ser tratados como negociação, não como nomeações oficialmente confirmadas.'
+    ]},
+    'p360-pib-02dez':{source:'Reuters',date:'2 dez 2026',url:'https://www.reuters.com/world/americas/brazil-economy-contracts-first-time-since-2021-high-rates-hit-demand-2026-12-02/',title:'Economia brasileira recua 0,4% no terceiro trimestre, aponta IBGE',body:[
+      'A economia brasileira encolheu 0,4% no terceiro trimestre de 2026 em comparação com os três meses anteriores, na primeira queda trimestral desde 2021, segundo dados do IBGE divulgados nesta quarta-feira e reportados pela Reuters.',
+      'O resultado ficou abaixo da expectativa de queda de 0,3% reunida pela Reuters. Em relação ao mesmo período do ano anterior, o Produto Interno Bruto avançou 1,1%. A reportagem atribui parte da desaceleração aos juros elevados, que pesaram sobre o investimento e o consumo das famílias.',
+      'O setor de serviços recuou 0,4%, enquanto a indústria avançou 1% e a agropecuária cresceu 0,6%. O consumo das famílias caiu 0,1% e os investimentos tiveram retração de 0,7%. Os números mostram perda de ritmo, mas não significam, isoladamente, que a economia esteja em recessão técnica anual.'
+    ]},
+    'p360-ucrania-marnegro-27nov':{source:'Monumental News / Reuters',date:'27 nov 2026',url:'https://monumentalnews.com.br/news/ucrania-propoe-cessar-fogo-no-mar-negro-para-proteger-exportacoes-de-alimentos-1380',title:'Ucrânia propõe cessar-fogo no Mar Negro para proteger exportações',body:[
+      'A Ucrânia apresentou uma proposta de cessar-fogo no Mar Negro com o objetivo de proteger rotas usadas para exportar alimentos. A iniciativa, divulgada pela Monumental News, envolve esforços diplomáticos de Índia, Turquia e Egito.',
+      'A segurança marítima é estratégica para o escoamento de grãos e outros produtos agrícolas ucranianos. Interrupções no tráfego podem elevar custos de transporte, afetar contratos e pressionar os preços internacionais de alimentos.',
+      'A proposta depende de uma resposta russa e de mecanismos que permitam monitorar o cumprimento de qualquer trégua. Até a publicação citada, não havia confirmação de acordo entre os governos envolvidos.'
+    ]},
+    'p360-macron-carne-26nov':{source:'Monumental News',date:'26 nov 2026',url:'https://monumentalnews.com.br/editoria/geopolitica',title:'Declaração de Macron sobre carne brasileira amplia tensão comercial',body:[
+      'Uma declaração do presidente francês Emmanuel Macron sobre a carne brasileira provocou reação de representantes do agronegócio e autoridades brasileiras, segundo a cobertura da Monumental News em 26 de novembro.',
+      'O episódio ocorre em meio às divergências entre França e Brasil sobre padrões sanitários, fiscalização de importações e o acordo comercial entre União Europeia e Mercosul. O debate tem dimensão econômica porque o mercado europeu é relevante para exportadores brasileiros.',
+      'A discussão também envolve política comercial e diplomacia: críticas públicas podem aumentar a pressão por inspeções e respostas institucionais. A reportagem registra as posições dos envolvidos, mas não representa uma decisão formal de bloqueio às importações.'
+    ]},
+    'p360-trump-brasil-tarifas-25nov':{source:'Monumental News',date:'25 nov 2026',url:'https://monumentalnews.com.br/editoria/geopolitica',title:'Pressão comercial dos EUA coloca Embraer e açúcar no centro do debate',body:[
+      'A relação comercial entre Brasil e Estados Unidos voltou ao centro do debate após notícias sobre possíveis tarifas adicionais envolvendo produtos brasileiros, entre eles açúcar e itens ligados à indústria aeronáutica, de acordo com a cobertura da Monumental News em 25 de novembro.',
+      'A disputa se soma a medidas e ameaças comerciais que afetam setores exportadores e a discussões sobre restrições tecnológicas. Empresas e autoridades acompanham o risco de custos maiores e de mudanças nas condições de acesso ao mercado norte-americano.',
+      'A reportagem descreve uma proposta e uma escalada de pressão, não uma tarifa já aplicada de forma definitiva a todos os produtos citados. A evolução depende de decisões oficiais do governo dos Estados Unidos e de eventuais respostas brasileiras.'
+    ]},
+    'p360-russia-kyiv-26nov':{source:'Reuters / Investing.com',date:'26 nov 2026',url:'https://br.investing.com/news/world-news/4',title:'Ataque russo com mísseis balísticos atinge Kiev e deixa feridos',body:[
+      'Forças russas lançaram mísseis balísticos contra Kiev durante a madrugada de 26 de novembro, ferindo sete pessoas, segundo informações atribuídas à Reuters e reproduzidas pelo Investing.com.',
+      'Ataques contra a capital ucraniana mantêm a pressão sobre a infraestrutura e a população civil, além de dificultarem as perspectivas de negociações para interromper a guerra. Autoridades locais relataram danos e atendimento aos feridos.',
+      'O episódio integra uma sequência de ataques e respostas militares entre Rússia e Ucrânia. A informação disponível na referência citada não permite concluir que tenha ocorrido mudança territorial ou avanço decisivo no conflito.'
+    ]}
+  };
+  window.articles=Object.assign(window.articles||{},stories);
+  function open(id){if(typeof window.openArticle==='function')window.openArticle(id);}
+  const mid=document.getElementById('frMid');
+  if(mid){
+    mid.innerHTML='';
+    const hero=document.createElement('article');hero.className='p360-hero';
+    hero.innerHTML='<div class="p360-hero-copy"><div class="p360-eyebrow">Destaque · Política · 2 de dezembro de 2026</div><h2>'+stories['p360-bigtechs-02dez'].title+'</h2><p>Projeto de regulação econômica das grandes plataformas pode ir a voto na Câmara. Entidades divergem sobre concorrência, inovação, liberdade de expressão e poderes do Cade.</p><div class="p360-hero-meta">CNN BRASIL · ATUALIZADO ÀS 7H38</div><button class="p360-read" type="button">Ler notícia completa ↗</button></div><div class="p360-hero-img" role="img" aria-label="Imagem ilustrativa sobre tecnologia e redes digitais" style="background-image:url(https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85)"></div>';
+    hero.querySelector('button').addEventListener('click',()=>open('p360-bigtechs-02dez'));
+    mid.appendChild(hero);
+  }
+  const cards=document.getElementById('latestCards');
+  if(cards){
+    cards.innerHTML='<div class="p360-cards-head"><h2>Últimas notícias</h2><span>25 NOV — 2 DEZ 2026</span></div><div class="p360-card-grid"></div>';
+    const grid=cards.querySelector('.p360-card-grid');
+    const items=[
+      ['p360-pec-maioridade-02dez','Política','02 DEZ','https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80','Câmara'],
+      ['p360-lula-centrao-02dez','Governo','02 DEZ','https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?auto=format&fit=crop&w=900&q=80','Planalto'],
+      ['p360-pib-02dez','Economia','02 DEZ','https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80','IBGE'],
+      ['p360-ucrania-marnegro-27nov','Geopolítica','27 NOV','https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80','Europa'],
+      ['p360-macron-carne-26nov','Geopolítica','26 NOV','https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80','Brasil–Europa'],
+      ['p360-russia-kyiv-26nov','Mundo','26 NOV','https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80','Ucrânia'],
+      ['p360-trump-brasil-tarifas-25nov','Geopolítica','25 NOV','https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80','Comércio exterior']
+    ];
+    items.forEach(([id,tag,date,img,region])=>{
+      const a=stories[id],card=document.createElement('article');card.className='p360-news-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Abrir notícia: '+a.title);
+      const image=document.createElement('img');image.className='p360-card-img';image.src=img;image.alt='Imagem ilustrativa: '+tag;image.loading='lazy';
+      const content=document.createElement('div');content.className='p360-card-content';
+      const label=document.createElement('div');label.className='p360-card-tag';label.textContent=tag+' · '+region;
+      const title=document.createElement('h3');title.textContent=a.title;
+      const desc=document.createElement('p');desc.textContent=a.body[0].slice(0,155)+'…';
+      const foot=document.createElement('div');foot.className='p360-card-foot';foot.innerHTML='<span>'+date+' · '+a.source+'</span><b>LER ↗</b>';
+      content.append(label,title,desc,foot);card.append(image,content);card.addEventListener('click',()=>open(id));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id);}});grid.appendChild(card);
+    });
+  }
 })();
 </script>
 
