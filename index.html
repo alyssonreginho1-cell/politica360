@@ -2925,7 +2925,28 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     var view=document.getElementById('articleView');
     if(view){ view.innerHTML='<p>Não foi possível abrir esta notícia. Atualize a página e tente novamente.</p>'; view.style.display='block'; view.scrollIntoView({behavior:'smooth',block:'start'}); }
   };
-  function open(id){window.openArticle(id);}
+  // Ao abrir uma notícia, esconde também a grade "Últimas notícias" (e o título da seção);
+  // sem isso o leitor abria 2.300px abaixo dos cards e parecia que o clique não fazia nada.
+  (function(){
+    var _s2=window.showArticle||showArticle,_c2=window.closeArticle||closeArticle;
+    function hideList(h){
+      var lc=document.getElementById('latestCards');if(lc)lc.style.display=h?'none':'';
+      var st=document.querySelector('#feed > .section-title');if(st)st.style.display=h?'none':'';
+    }
+    showArticle=window.showArticle=function(id,fr){if(!window.articles||!window.articles[id])return;hideList(true);var r=_s2(id,fr);setTimeout(function(){var v=document.getElementById('articleView');if(v&&v.style.display==='block')window.scrollTo({top:Math.max(0,v.getBoundingClientRect().top+window.pageYOffset-70),behavior:'smooth'});},60);return r;};
+    closeArticle=window.closeArticle=function(fr){hideList(false);return _c2(fr);};
+  })();
+  // Clique no card = abre a página real da notícia (URL própria) em nova guia.
+  var PAGINAS={'p360-bigtechs-02dez':1,'p360-pec-maioridade-02dez':1,'p360-lula-centrao-02dez':1,'p360-pib-02dez':1,'p360-ucrania-marnegro-27nov':1,'p360-macron-carne-26nov':1,'p360-russia-kyiv-26nov':1,'p360-trump-brasil-tarifas-25nov':1};
+  function open(id){
+    if(PAGINAS[id]){
+      var u='/noticias1/'+id.replace(/^p360-/,'')+'.html';
+      var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.style.display='none';
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      return;
+    }
+    window.openArticle(id);
+  }
   const mid=document.getElementById('frMid');
   if(mid){
     mid.innerHTML='';
