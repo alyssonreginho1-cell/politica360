@@ -406,6 +406,8 @@
   .mast-logo{width:clamp(40px,6vw,64px);height:clamp(40px,6vw,64px);flex:none}
   .mast-name{font:700 clamp(34px,6vw,62px)/1 'Newsreader',serif;letter-spacing:-.01em;margin:0}
   .mast-date{font:13px 'Inter',sans-serif;color:var(--ink-soft);margin-top:8px}
+  .ticker:empty{display:none}
+  a.trending-pill{text-decoration:none;display:inline-block;white-space:nowrap}
   .ticker{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);padding:10px 4px}
   .tk{display:flex;align-items:baseline;gap:9px}
   .tk b{font:500 11px 'JetBrains Mono',monospace;color:var(--ink-soft);letter-spacing:.08em}
@@ -591,8 +593,6 @@
 <div class="chip all active" data-filter="all">Todos</div>
 <div class="chip following" data-filter="following" id="followingChip" style="display:none;">★ Seguindo</div>
 <div class="chip" data-filter="geo"><span class="dot" style="background:var(--navy)"></span>Geopolítica</div>
-<div class="chip" data-filter="lula"><span class="dot" style="background:var(--c1)"></span>Lula</div>
-<div class="chip" data-filter="flavio"><span class="dot" style="background:var(--c2)"></span>Flávio</div>
 </div>
 </div><!-- /topbar -->
 <div class="auth-msg auth-toast" id="authMsg" style="display:none;"></div>
@@ -604,16 +604,11 @@
 <div class="trending" id="trendingRow">
 <span class="trending-label">🔥 Em alta</span>
 <button class="trending-pill install-link" onclick="location.href='/instalar.html'">Instalar o aplicativo</button>
-<button class="trending-pill" onclick="openArticle('flavio-recurso-2nov')">Defesa de Flávio recorre ao STF</button>
-<button class="trending-pill" onclick="openArticle('ministerio-cotados-1nov')">Quem será o ministro da Fazenda?</button>
-<button class="trending-pill" onclick="openArticle('pacote-fiscal-senado-12nov')">Pacote fiscal no Senado</button>
-<button class="trending-pill" onclick="openArticle('lula-cop31-11nov')">Lula na COP31</button>
-<button class="trending-pill" onclick="openArticle('mercado-30out')">Pior semana da Bolsa desde 2020</button>
-<button class="trending-pill" onclick="openArticle('lula-reeleito-26out')">Resultado oficial</button>
-<button class="trending-pill" onclick="openArticle('tse-balanco-26out')">Balanço do TSE</button>
-<button class="trending-pill" onclick="openArticle('flavio-cassacao-26out')">Flávio e a cassação da chapa</button>
+<a class="trending-pill" href="/noticias1/bigtechs-02dez.html" target="_blank" rel="noopener">PL das big techs na Câmara</a>
+<a class="trending-pill" href="/noticias1/pec-maioridade-02dez.html" target="_blank" rel="noopener">PEC da Maioridade</a>
+<a class="trending-pill" href="/noticias1/lula-centrao-02dez.html" target="_blank" rel="noopener">Lula e o Centrão</a>
+<a class="trending-pill" href="/noticias1/pib-02dez.html" target="_blank" rel="noopener">PIB recua 0,4% no 3º tri</a>
 <button class="trending-pill" onclick="document.querySelector('.topnav-btn[data-tab=geopolitica]').click()">Mundo por continente</button>
-<button class="trending-pill" onclick="document.querySelector('.topnav-btn[data-tab=mercado]').click()">Dólar, Ibovespa e Focus</button>
 </div>
 <!-- FEED TAB -->
 <div class="tab-panel active" id="tab-feed">
@@ -2667,8 +2662,8 @@ const COMMENTS_HTML = '<section class="comments-box art-comments"><h2 class="ac-
 <script>
 // ---- Capa estilo jornal: edite só este bloco para atualizar a capa ----
 var FRONT = {
-  tickerNote: 'Pregão de 13 nov',
-  ticker: [['IBOVESPA','172.458','+0,66%',''],['DÓLAR','R$ 5,65','+2,63% na semana',''],['SELIC','13,75%','mantida em 4 nov',''],['LULA','51,79%','2º turno','']],
+  tickerNote: '',
+  ticker: [],
   lead: {id:'pacote-fiscal-senado-12nov', kicker:'Congresso · 12 nov', deck:'O texto-base foi aprovado por 45 a 31. Os destaques serão votados na terça (17), e o projeto segue depois para a Câmara.'},
   secondary: [{id:'flavio-julgamento-stf-13nov', kicker:'Caso Flávio', deck:'O recurso contra a apreensão dos passaportes será julgado no plenário virtual de 20 a 30 de novembro.'},{id:'lula-cop31-11nov', kicker:'Governo', deck:'Lula volta ao Brasil em 16 de novembro, e a definição da equipe fica para depois da viagem.'}],
   timeline: [{d:'4 nov',t:'Copom mantém a Selic em 13,75%',id:'copom-mantem-4nov'},{d:'11 nov',t:'Lula discursa na COP31',id:'lula-cop31-11nov'},{d:'12 nov',t:'Senado aprova o texto-base do pacote fiscal',id:'pacote-fiscal-senado-12nov'},{d:'17 nov',t:'Senado vota os destaques do pacote',id:'pacote-fiscal-senado-12nov',hot:true}],
@@ -2686,7 +2681,7 @@ var FRONT = {
   }catch(e){}
   var tk=document.getElementById('ticker');
   FRONT.ticker.forEach(function(t){var w=el('div','tk');w.appendChild(el('b',null,t[0]));w.appendChild(el('strong',t[3],t[1]));w.appendChild(el('span',null,t[2]));tk.appendChild(w);});
-  tk.appendChild(el('div','tk-note',FRONT.tickerNote));
+  if(FRONT.tickerNote)tk.appendChild(el('div','tk-note',FRONT.tickerNote));
   var tl=document.getElementById('frTl');
   FRONT.timeline.forEach(function(x){var li=el('li',x.hot?'hot':'');var b=btn(x.id);b.appendChild(el('div','d',x.d));b.appendChild(el('div','t',x.t));li.appendChild(b);tl.appendChild(li);});
   var mid=document.getElementById('frMid'),lead=art(FRONT.lead.id);
