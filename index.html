@@ -569,6 +569,35 @@
   gtag('js', new Date());
   gtag('config', 'G-Z83BM7FMS3');
 </script>
+<style id="nyt-lead">
+/* Destaque principal, opção B: foto grande no topo, tipografia de jornal e detalhes em azul Tiffany */
+.p360-hero{display:flex;flex-direction:column;gap:0;border-radius:0;background:transparent;color:#121212;border:0;border-bottom:1px solid #d9d9d9;padding:6px 0 26px;overflow:visible;min-height:0;box-shadow:none}
+.p360-hero-img{order:-1;width:100%;min-height:0;height:auto;aspect-ratio:16/9;max-height:380px;border-radius:0;background-size:cover;background-position:center;background-color:#d9d9d9}
+.p360-hero-img:after{display:none}
+.p360-hero-copy{padding:0;display:flex;flex-direction:column;align-items:flex-start;max-width:820px}
+.p360-hero-copy:before{content:'Imagem ilustrativa';display:block;font:11px Arial,Helvetica,sans-serif;color:#727272;margin:6px 0 14px}
+.p360-hero .p360-eyebrow{font:700 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#057A76;background:none;border:0;padding:0;margin:0 0 10px}
+.p360-hero h2{font:700 clamp(30px,4.6vw,46px)/1.08 Georgia,'Times New Roman','Liberation Serif',serif;letter-spacing:-.6px;color:#121212;margin:0 0 12px}
+.p360-hero p{font:400 19px/1.45 Georgia,'Times New Roman','Liberation Serif',serif;color:#363636;margin:0 0 12px;max-width:none}
+.p360-hero .p360-hero-meta{font:12px/1.3 Arial,Helvetica,sans-serif;color:#6b6b6b;letter-spacing:.02em;text-transform:none;margin:0 0 14px}
+.p360-hero .p360-read{display:inline-block;background:#0ABAB5;border:0;border-radius:999px;padding:10px 18px;color:#0B2038;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer;box-shadow:none}
+.p360-hero .p360-read:after{content:' \2197'}
+.p360-hero .p360-read:hover{filter:brightness(.95)}
+.p360-hero.no-img .p360-hero-img{display:none}
+.p360-hero.no-img .p360-hero-copy:before{display:none}
+.nyt-geo{margin:0 0 22px;cursor:pointer}
+@media(max-width:850px){
+  .p360-hero-img{aspect-ratio:16/10}
+  .p360-hero p{font-size:18px}
+}
+[data-theme="dark"] .p360-hero{color:#f2f2f2;border-bottom-color:#3a3a3a}
+[data-theme="dark"] .p360-hero-img{background-color:#2e3a44}
+[data-theme="dark"] .p360-hero-copy:before{color:#9a9a9a}
+[data-theme="dark"] .p360-hero h2{color:#f5f5f5}
+[data-theme="dark"] .p360-hero p{color:#cfcfcf}
+[data-theme="dark"] .p360-hero .p360-eyebrow{color:#0ABAB5}
+[data-theme="dark"] .p360-hero .p360-hero-meta{color:#9a9a9a}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -633,7 +662,7 @@
 <!-- GEOPOLÍTICA TAB -->
 <div class="tab-panel" id="tab-geopolitica">
 <section style="margin-top:24px;">
-<div class="section-title"><h2>Geopolítica — todos os continentes</h2><span class="count">3 dez</span></div>
+<div class="section-title"><h2>Geopolítica — todos os continentes</h2><span class="count">7 dez</span></div>
 <div class="notice"><b>Como ler —</b> use os botões para filtrar por região. Cada notícia vem de uma reportagem com a fonte identificada. Os analistas brasileiros abaixo são referências na área, e os links levam ao trabalho deles. Este painel não atribui falas novas a ninguém.</div>
 <div aria-label="Filtrar por região" class="geo-filter" id="geoFilter" role="tablist"></div>
 <div id="geoList"></div>
@@ -2358,6 +2387,30 @@ const COMMENTS_HTML = '<section class="comments-box art-comments"><h2 class="ac-
       b.addEventListener('click', () => { current = r; render(); });
       bar.appendChild(b);
     });
+    // Destaque do Mundo em estilo de jornal (a primeira notícia da lista)
+    (function(){
+      var LEADIMG={'p360-ira-f16-05dez':'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80'};
+      var MES={jan:'janeiro',fev:'fevereiro',mar:'março',abr:'abril',mai:'maio',jun:'junho',jul:'julho',ago:'agosto',set:'setembro',out:'outubro',nov:'novembro',dez:'dezembro'};
+      var first=GEO[0]; if(!first) return;
+      var id=first[0], a=articles[id]; if(!a) return;
+      var d=a.date.split(' '); var data=d[0]+' de '+(MES[d[1]]||d[1])+' de '+d[2];
+      var txt=a.body[0]; if(txt.length>230){txt=txt.slice(0,230); txt=txt.slice(0,txt.lastIndexOf(' '))+'…';}
+      var el=document.createElement('article'); el.className='p360-hero nyt-geo'+(LEADIMG[id]?'':' no-img');
+      var copy=document.createElement('div'); copy.className='p360-hero-copy';
+      var ey=document.createElement('div'); ey.className='p360-eyebrow'; ey.textContent='Mundo · '+first[1]+' · '+data;
+      var h=document.createElement('h2'); h.textContent=a.title;
+      var pp=document.createElement('p'); pp.textContent=txt;
+      var mt=document.createElement('div'); mt.className='p360-hero-meta'; mt.textContent='Por Política 360º · Fonte: '+a.source;
+      var bt=document.createElement('button'); bt.type='button'; bt.className='p360-read'; bt.textContent='Leia a matéria completa';
+      copy.appendChild(ey);copy.appendChild(h);copy.appendChild(pp);copy.appendChild(mt);copy.appendChild(bt);
+      el.appendChild(copy);
+      var im=document.createElement('div'); im.className='p360-hero-img'; im.setAttribute('role','img'); im.setAttribute('aria-label','Imagem ilustrativa');
+      if(LEADIMG[id]) im.style.backgroundImage='url('+LEADIMG[id]+')';
+      el.appendChild(im);
+      el.addEventListener('click',function(){ openArticle(id); });
+      var notice=document.querySelector('#tab-geopolitica .notice');
+      if(notice) notice.parentNode.insertBefore(el,notice);
+    })();
     render();
   });
 </script>
@@ -2955,7 +3008,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   if(mid){
     mid.innerHTML='';
     const hero=document.createElement('article');hero.className='p360-hero';
-    hero.innerHTML='<div class="p360-hero-copy"><div class="p360-eyebrow">Destaque · Política · 6 de dezembro de 2026</div><h2></h2><p>Seis ministros votaram pela validade da lei que muda o cálculo das penas dos condenados pelo 8 de Janeiro e pela trama golpista, incluindo Bolsonaro. A aplicação segue suspensa até o fim do julgamento, em 15 de dezembro.</p><div class="p360-hero-meta">INFOMONEY · 6 DEZ 2026</div><button class="p360-read" type="button">Ler notícia completa ↗</button></div><div class="p360-hero-img" role="img" aria-label="Imagem ilustrativa sobre tecnologia e plataformas digitais" style="background-image:url(https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85)"></div>';
+    hero.innerHTML='<div class="p360-hero-copy"><div class="p360-eyebrow">Política · 6 de dezembro de 2026</div><h2></h2><p>Seis ministros votaram pela validade da lei que muda o cálculo das penas dos condenados pelo 8 de Janeiro e pela trama golpista, incluindo Bolsonaro. A aplicação segue suspensa até o fim do julgamento, em 15 de dezembro.</p><div class="p360-hero-meta">Por Política 360º · Fonte: InfoMoney · 6 dez 2026</div><button class="p360-read" type="button">Leia a matéria completa</button></div><div class="p360-hero-img" role="img" aria-label="Imagem ilustrativa" style="background-image:url(https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85)"></div>';
     hero.querySelector('h2').textContent=stories['p360-dosimetria-06dez'].title;
     hero.querySelector('button').addEventListener('click',()=>open('p360-dosimetria-06dez'));
     hero.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')open('p360-dosimetria-06dez');});
