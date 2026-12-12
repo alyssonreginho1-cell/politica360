@@ -598,6 +598,31 @@
 [data-theme="dark"] .p360-hero .p360-eyebrow{color:#0ABAB5}
 [data-theme="dark"] .p360-hero .p360-hero-meta{color:#9a9a9a}
 </style>
+<style id="nav-mercado">
+/* Navegação só no cabeçalho, com ícones; sem rodapé fixo */
+.bottomnav{display:none!important}
+body{padding-bottom:0!important}
+.hdr-tabs{display:flex;justify-content:center;gap:6px;margin:10px -2px 0;padding:6px 4px 2px;border-top:1px solid var(--line)}
+.hdr-tabs .topnav-btn{display:inline-flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;padding:6px 10px;border:0;border-radius:10px;background:none;color:#46606E;font:600 11px 'Inter',sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease}
+.hdr-tabs .topnav-btn svg{width:21px;height:21px}
+.hdr-tabs .topnav-btn:hover{background:var(--tiffany-tint);color:var(--navy)}
+.hdr-tabs .topnav-btn.active{background:var(--tiffany);color:var(--navy)}
+@media(min-width:860px){
+  .hdr-tabs{justify-content:flex-start;gap:8px;padding:8px 0 2px}
+  .hdr-tabs .topnav-btn{flex-direction:row;gap:8px;padding:9px 18px;font-size:14px}
+  .hdr-tabs .topnav-btn svg{width:19px;height:19px}
+}
+[data-theme="dark"] .hdr-tabs .topnav-btn{color:#9DB6B8}
+[data-theme="dark"] .hdr-tabs .topnav-btn:hover{background:rgba(63,209,204,.12);color:#E8F1F0}
+[data-theme="dark"] .hdr-tabs .topnav-btn.active{background:var(--tiffany);color:#0A1624}
+/* Painel de mercado */
+.merc-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 10px;background:var(--bg-card)}
+.merc-cell{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.merc-cell b{display:block;font:600 11px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.merc-cell strong{display:block;font:600 20px 'JetBrains Mono',monospace;color:var(--ink);margin:4px 0 2px}
+.merc-cell span{font:12px 'Inter',sans-serif;color:var(--ink-soft)}
+.merc-note{font:12px/1.5 'Inter',sans-serif;color:var(--ink-soft);margin:0 0 6px}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -608,16 +633,16 @@
 <div class="brand-tagline">Notícias, dados e fontes para entender a política brasileira</div>
 </div>
 </a>
-<nav class="topnav-desktop" id="topnavDesktop">
-<button class="topnav-btn active" data-tab="feed">Feed</button>
-<button class="topnav-btn" data-tab="geopolitica">Geopolítica</button>
-<button class="topnav-btn" data-tab="fontes">Fontes</button>
-<span class="live-pill">Eleição encerrada</span>
-</nav>
 <div class="live-pill live-pill-mobile">Eleição encerrada</div>
 <button aria-label="Alternar entre modo claro e escuro" aria-pressed="false" class="theme-toggle" id="themeToggle" type="button"><svg aria-hidden="true" class="i-moon" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg aria-hidden="true" class="i-sun" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span class="lbl">Modo escuro</span></button>
 <div class="hdr-auth" id="hdrAuth"><button class="hdr-login" id="btnGoogle" type="button"><svg aria-hidden="true" height="16" viewbox="0 0 18 18" width="16"><path d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z" fill="#4285F4"></path><path d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.98v2.33A9 9 0 0 0 9 18z" fill="#34A853"></path><path d="M3.95 10.7A5.4 5.4 0 0 1 3.66 9c0-.59.1-1.17.29-1.7V4.97H.98A9 9 0 0 0 0 9c0 1.45.35 2.83.98 4.03z" fill="#FBBC05"></path><path d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .98 4.97L3.95 7.3C4.66 5.17 6.65 3.58 9 3.58z" fill="#EA4335"></path></svg><span>Entrar com Google</span></button><div class="hdr-user" id="userBar" style="display:none;"><img alt="" class="hdr-photo" id="userPhoto" referrerpolicy="no-referrer"/><span id="userName"></span><button class="hdr-logout" id="btnLogout" type="button">Sair</button></div></div>
 </div>
+<nav class="hdr-tabs" id="hdrTabs" aria-label="Seções do site">
+<button class="topnav-btn active" data-tab="feed" aria-label="Feed" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8M6 10v10h12V10"></path></svg>Feed</button>
+<button class="topnav-btn" data-tab="geopolitica" aria-label="Geopolítica" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>Geopolítica</button>
+<button class="topnav-btn" data-tab="mercado" aria-label="Mercado" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4v16h16"></path><path d="M8 15l4-4 3 3 5-6"></path></svg>Mercado</button>
+<button class="topnav-btn" data-tab="fontes" aria-label="Fontes" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"></path></svg>Fontes</button>
+</nav>
 <div class="chip-scroll" id="chipScroll">
 <div class="chip all active" data-filter="all">Todos</div>
 <div class="chip following" data-filter="following" id="followingChip" style="display:none;">★ Seguindo</div>
@@ -635,6 +660,7 @@
 <button class="trending-pill install-link" onclick="location.href='/instalar.html'">Instalar o aplicativo</button>
 <a class="trending-pill" href="/noticias1/fiscal-congresso-10dez.html" target="_blank" rel="noopener">Senado e a PEC fiscal</a>
 <a class="trending-pill" href="/noticias1/copom-09dez.html" target="_blank" rel="noopener">Selic mantida em 13,75%</a>
+<a class="trending-pill" href="/noticias1/bitcoin-10dez.html" target="_blank" rel="noopener">Bitcoin cai a US$ 47,7 mil</a>
 <a class="trending-pill" href="/noticias1/israel-voto-10dez.html" target="_blank" rel="noopener">Knesset vota Eisenkot</a>
 <a class="trending-pill" href="/noticias1/houthis-riad-09dez.html" target="_blank" rel="noopener">Houthis atingem Riad</a>
 <a class="trending-pill" href="/noticias1/eua-shutdown-10dez.html" target="_blank" rel="noopener">EUA: risco de shutdown</a>
@@ -693,11 +719,32 @@
 </div>
 </section>
 </div>
+<div class="tab-panel" id="tab-mercado">
+<section style="margin-top:24px;">
+<div class="section-title"><h2>Mercado — dólar, bolsa e criptomoedas</h2><span class="count">10 dez</span></div>
+<div id="mercLeadSlot"></div>
+<div class="merc-board" id="mercBoard">
+<div class="merc-cell"><b>Dólar</b><strong>R$ 5,6843</strong><span>−0,70% · fechamento de 9 dez</span></div>
+<div class="merc-cell"><b>Ibovespa</b><strong>168.112</strong><span>+0,23% · fechamento de 9 dez</span></div>
+<div class="merc-cell"><b>Selic</b><strong>13,75%</strong><span>mantida em 9 dez</span></div>
+<div class="merc-cell"><b>Bitcoin</b><strong>US$ 47,7 mil</strong><span>−1,6% em 24h · manhã de 10 dez</span></div>
+<div class="merc-cell"><b>Petróleo Brent</b><strong>US$ 89,70</strong><span>−1,16% · fechamento de 9 dez</span></div>
+</div>
+<p class="merc-note">Dados de 9 e 10 de dezembro, de reportagens com a fonte identificada em cada matéria. Os valores mudam ao longo do dia. Conteúdo informativo, sem recomendação de investimento; criptomoedas são ativos de alto risco.</p>
+<div aria-label="Filtrar por assunto" class="geo-filter" id="mercFilter" role="tablist"></div>
+<div id="mercList"></div>
+</section>
+</div>
 <!-- APURAÇÃO TAB -->
 <!-- COMPARAR TAB -->
 <!-- PESQUISAS TAB -->
 <!-- FONTES TAB -->
 <div class="tab-panel" id="tab-fontes">
+<section style="margin-top:24px;">
+<div class="section-title"><h2>Fontes das matérias publicadas</h2><span class="count" id="srcCount"></span></div>
+<p class="merc-note">Cada matéria do site é uma síntese de reportagens, com a fonte identificada e o link para o texto original. Abra uma fonte para ver as matérias e os links.</p>
+<div class="glossary" id="srcUsed"></div>
+</section>
 <section style="margin-top:24px;">
 <div class="section-title"><h2>Fontes que alimentam o site</h2></div>
 <div class="sources-list">
@@ -729,23 +776,7 @@
 </div>
 </section>
 </div>
-<footer class="note">Painel informativo e não-partidário. Atualizado em 2 de dezembro de 2026. · <a href="/politica-editorial.html" style="color:#9FC0BE">Política editorial</a> · <a href="/privacidade.html" style="color:#9FC0BE">Privacidade</a> · <a class="install-link" href="/instalar.html" style="color:#9FC0BE">Instalar o aplicativo</a></footer>
-<div class="bottomnav">
-<div class="bottomnav-inner">
-<button class="nav-item active" data-tab="feed">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 12l8-8 8 8M6 10v10h12V10"></path></svg>
-      Feed
-    </button>
-<button class="nav-item" data-tab="geopolitica">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
-      Mundo
-    </button>
-<button class="nav-item" data-tab="fontes">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"></path></svg>
-      Fontes
-    </button>
-</div>
-</div>
+<footer class="note">Painel informativo e não-partidário. Atualizado em 10 de dezembro de 2026. · <a href="/politica-editorial.html" style="color:#9FC0BE">Política editorial</a> · <a href="/privacidade.html" style="color:#9FC0BE">Privacidade</a> · <a class="install-link" href="/instalar.html" style="color:#9FC0BE">Instalar o aplicativo</a></footer>
 </div>
 <script>
   const archivedArticles = {
@@ -2893,6 +2924,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   // Matérias autorais, desenvolvidas a partir das reportagens indicadas.
   // O clique abre a leitura dentro do Política 360º; o link externo fica no fim da matéria.
   const stories={
+    "p360-bitcoin-10dez":{"source": "Ensinando a Vencer", "date": "10 dez 2026", "url": "https://ensinandoavencer.com.br/bitcoin-cai-a-us-477-mil-apos-alta-de-juros-do-fed/", "title": "Bitcoin cai a US$ 47,7 mil após alta de juros do Fed; medo extremo domina o mercado cripto", "body": ["Segundo o site Ensinando a Vencer, o Bitcoin recuou na manhã desta quinta-feira (10) para a região de US$ 47,7 mil, depois de chegar perto de US$ 51 mil na véspera. Em reais, a maior criptomoeda do mundo estava em cerca de R$ 272.800, e o mercado repercutia a alta de juros do Federal Reserve e aguardava os dados de inflação dos EUA.", "De acordo com o relatório diário da corretora KuCoin, o Bitcoin atingiu uma mínima perto de US$ 46,2 mil, teve uma forte recuperação, rompeu US$ 50 mil e chegou a cerca de US$ 51 mil, mas não se sustentou em meio a vendas e voltou a oscilar perto de US$ 50 mil.", "O Bitnoticias informa que o Índice de Medo e Ganância marcou 5 de 100, o patamar de medo extremo, pelo segundo dia seguido, e que o valor total do mercado cripto era de cerca de US$ 1,75 trilhão, com queda de 2,9% em 24 horas. Segundo o mesmo site, o Bitcoin acumulava perda semanal de 9,4% e estava cerca de 62% abaixo da máxima histórica, de US$ 126.080.", "Segundo o Ensinando a Vencer, o Ethereum subia 1,2%, a US$ 1.461, enquanto Solana e BNB recuavam. O estrategista Joel Kruger, do LMAX Group, avaliou que os dados de inflação dos EUA podem ter impacto maior no curto prazo do que a própria decisão do Fed, já que a alta já estava em grande parte precificada.", "Analistas citados pelo Bitnoticias dizem que o Bitcoin negocia abaixo do preço realizado, estimado em US$ 51,4 mil, o que descrevem como uma zona histórica de capitulação, e alguns alertam para quedas maiores. São opiniões, não previsões confirmadas, e criptomoedas são ativos de alto risco. Os preços mudam o tempo todo."]},
+    "p360-fed-09dez":{"source": "US News America", "date": "9 dez 2026", "url": "https://usnewsamerica.com/the-morning-briefing-december-10-2026/", "title": "Fed sobe os juros para 4%–4,25% e indica novas altas em 2027", "body": ["Segundo o resumo matinal do US News America, o Federal Reserve elevou os juros americanos para a faixa de 4,00% a 4,25% ao ano na quarta-feira (9) e indicou que haverá mais altas em 2027.", "De acordo com o relatório diário de mercado da corretora KuCoin, a decisão foi unânime e elevou a taxa em 0,25 ponto percentual, como o mercado esperava. O gráfico de projeções mostrou que 17 dos 18 dirigentes esperam novas altas em 2027, e a projeção mediana da taxa subiu para 4,6%.", "O presidente do Fed, Kevin Warsh, disse que a inflação segue elevada, mas não está piorando, que o Fed não está atrasado e que as condições financeiras dificilmente podem ser descritas como restritivas, segundo o mesmo relatório.", "No mercado americano, as ações fecharam quase estáveis, segundo a KuCoin, com o Nasdaq em 24.063,38 pontos (+0,16%) e o S&P 500 em 7.258,05 (+0,01%). No Brasil, o dólar caiu 0,70%, a R$ 5,6843, e o Ibovespa subiu 0,23%, segundo a Folha de Pernambuco.", "O Fed decidiu no mesmo dia em que o Copom do Banco Central manteve a Selic em 13,75%. Os investidores aguardavam também a divulgação da inflação de novembro nos EUA, e os números e as projeções podem mudar."]},
     "p360-fiscal-congresso-10dez":{"source": "Exame", "date": "10 dez 2026", "url": "https://exame.com/brasil/senado-retoma-votacao-da-pec-do-ajuste-fiscal-hoje-veja-o-que-mudou/", "title": "Senado retoma hoje a votação da PEC do ajuste fiscal; corte de emendas cai para 10%", "body": ["Segundo a Exame, o Senado retoma às 10h desta quinta-feira (10) a votação da PEC do ajuste fiscal, depois de o presidente da Casa, Davi Alcolumbre (União-AP), adiar a análise na noite de quarta por falta de acordo. Alcolumbre também cancelou a sessão conjunta de vetos que estava marcada para hoje e a remarcou para a semana que vem.", "De acordo com a Jovem Pan, o relator, Camilo Santana (PT-CE), reduziu de 30% para 10% o corte nas despesas com emendas parlamentares, o que diminui a economia prevista de R$ 17,2 bilhões, no texto original, para R$ 5,7 bilhões. Segundo o mesmo texto, o limite de 1,8% para o crescimento real dos gastos passou a valer para todos os Poderes, e não só para o Executivo.", "O relator também retirou o trecho que autorizava usar até 10% da complementação da União ao Fundeb em programas de alimentação e transporte escolar, mas manteve a exigência de que estados e municípios destinem ao menos 8% dos recursos do fundo a vagas em tempo integral, segundo a Jovem Pan e o 111 Next. O texto também volta a permitir doações de empresas a campanhas, limitadas a 30% do fundo eleitoral de 2026 corrigido e só nos anos em que o gatilho da dívida estiver acionado.", "Segundo o 111 Next, a Câmara aprovou na noite de quarta (9) o texto-base do projeto de lei de receitas do pacote, que será analisado pelo Senado depois da PEC. Para ser promulgada, a PEC precisa ser aprovada em dois turnos em cada Casa, com ao menos 308 votos em cada votação na Câmara, segundo o site Liras da Liberdade, e mudanças de conteúdo exigirão nova análise do Senado.", "O governo quer aprovar a PEC e o projeto antes do fim do ano para preparar o Orçamento de 2027. Nas referências consultadas, o resultado da votação no Senado desta quinta-feira ainda não havia sido divulgado, e o texto pode mudar."]},
     "p360-copom-09dez":{"source": "Agenda do Poder", "date": "9 dez 2026", "url": "https://agendadopoder.com.br/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/", "title": "Copom mantém a Selic em 13,75%, e Ibovespa interrompe seis quedas seguidas", "body": ["Segundo a Agenda do Poder, o Copom do Banco Central manteve a Selic em 13,75% ao ano na quarta-feira (9), na última reunião de 2026. A decisão foi unânime e confirmou a expectativa das 33 instituições consultadas pela Bloomberg na véspera, na segunda reunião seguida sem mudança.", "De acordo com o Itaú Investimentos, o comunicado foi neutro, reafirmou a necessidade de serenidade e cautela e manteve praticamente inalterada a indicação sobre os próximos passos, o que mantém uma barra alta tanto para novos cortes quanto para uma eventual alta. O Suno Notícias informa que o comitê elevou a projeção de inflação, e o ND Mais diz que o texto descreve inflação mais alta e atividade em desaceleração.", "A decisão veio no mesmo dia em que o Federal Reserve elevou os juros americanos para a faixa de 4% a 4,25% ao ano, segundo o Diário do Sudoeste. O próximo encontro do Copom será em 26 e 27 de janeiro, segundo a Agenda do Poder.", "No mercado, o Ibovespa subiu 0,23% e fechou aos 168.112,33 pontos, o primeiro fechamento positivo de dezembro, e o dólar caiu 0,70%, a R$ 5,6843, segundo a Folha de Pernambuco. Na terça (8), a bolsa havia caído 0,68% e o dólar havia subido 0,57%, a R$ 5,72, segundo o Diário do Sudoeste.", "Os números se referem ao fechamento de 9 de dezembro e podem ter mudado. Para taxas e cotações atualizadas, consulte o Banco Central e a B3."]},
     "p360-israel-voto-10dez":{"source": "Associated Press, via News4JAX", "date": "10 dez 2026", "url": "https://www.news4jax.com/news/world/2026/12/10/israeli-parliament-set-to-vote-on-eisenkot-coalition-government-and-other-mideast-news/", "title": "Knesset vota hoje o governo de Eisenkot, que pode encerrar a era Netanyahu", "body": ["Segundo a Associated Press, o Parlamento de Israel vota nesta quinta-feira (10), à noite, se aprova o governo de coalizão proposto pelo líder da oposição, Gadi Eisenkot. Se for aprovado, Eisenkot assume como primeiro-ministro e tira do cargo Benjamin Netanyahu, o primeiro-ministro há mais tempo no cargo na história de Israel.", "Eisenkot formou uma coalizão com forças de vários campos políticos e, para vencer, precisa de mais votos a favor do que contra, mesmo sem a maioria das 120 cadeiras, segundo a AP, que diz ser incerto quanto apoio ele terá. Segundo a UPI, a coalizão de 54 cadeiras, só de partidos judeus, deve prevalecer com a ajuda de dois partidos árabes que votariam a favor ou se absteriam.", "Na quarta (9), segundo a AP e a BBC, citadas pelo Daily News Egypt, Eisenkot fechou um acordo com o partido ultraortodoxo Judaísmo Unido da Torá, aliado histórico de Netanyahu. O acordo prevê escrever em lei o princípio de serviço para todos, formalizar o status de estudantes religiosos e criar um comitê sobre o serviço militar de homens ultraortodoxos.", "Segundo o Times of Israel, Naftali Bennett, do partido Juntos, que rompeu com o bloco de Eisenkot, disse que vai votar contra o governo, e o deputado Chili Tropper, do Yashar, deixou o Knesset sob pressão para não votar contra. O Haaretz informa que dois deputados, um do Yashar e um do Judaísmo Unido da Torá, devem votar contra, e que grupos de direita planejam um protesto diante do Knesset após a votação.", "Os relatos divergem sobre o horário (14h ou 17h30, no horário de Israel), e a posse ocorre logo após a votação, se for aprovada. As referências consultadas não trazem o resultado, e os números podem mudar."]},
@@ -3011,7 +3044,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     closeArticle=window.closeArticle=function(fr){hideList(false);return _c2(fr);};
   })();
   // Clique no card = abre a página real da notícia (URL própria) em nova guia.
-  var PAGINAS={'p360-fiscal-congresso-10dez':1,'p360-copom-09dez':1,'p360-israel-voto-10dez':1,'p360-houthis-riad-09dez':1,'p360-eua-shutdown-10dez':1,'p360-fiscal-anuncio-07dez':1,'p360-mercado-07dez':1,'p360-eisenkot-voto-07dez':1,'p360-ira-minas-07dez':1,'p360-dosimetria-06dez':1,'p360-fiscal-pacote-07dez':1,'p360-mercado-04dez':1,'p360-ira-f16-05dez':1,'p360-ucrania-cia-06dez':1,'p360-eisenkot-coalizao-06dez':1,'p360-gaza-sbeih-06dez':1,'p360-bigtechs-aprovada-03dez':1,'p360-fiscal-saude-educacao-03dez':1,'p360-mercado-03dez':1,'p360-ira-ormuz-03dez':1,'p360-ucrania-kyiv-03dez':1,'p360-gaza-forca-03dez':1,'p360-bigtechs-03dez':1,'p360-escala-5x2-03dez':1,'p360-mercado-02dez':1,'p360-ira-bloqueio-02dez':1,'p360-eisenkot-02dez':1,'p360-kim-xi-01dez':1,'p360-turquia-f35-01dez':1,'p360-pec-maioridade-02dez':1,'p360-lula-centrao-02dez':1,'p360-pib-02dez':1,'p360-bigtechs-02dez':1,'p360-ucrania-marnegro-27nov':1,'p360-macron-carne-26nov':1,'p360-russia-kyiv-26nov':1,'p360-trump-brasil-tarifas-25nov':1};
+  var PAGINAS={'p360-bitcoin-10dez':1,'p360-fed-09dez':1,'p360-fiscal-congresso-10dez':1,'p360-copom-09dez':1,'p360-israel-voto-10dez':1,'p360-houthis-riad-09dez':1,'p360-eua-shutdown-10dez':1,'p360-fiscal-anuncio-07dez':1,'p360-mercado-07dez':1,'p360-eisenkot-voto-07dez':1,'p360-ira-minas-07dez':1,'p360-dosimetria-06dez':1,'p360-fiscal-pacote-07dez':1,'p360-mercado-04dez':1,'p360-ira-f16-05dez':1,'p360-ucrania-cia-06dez':1,'p360-eisenkot-coalizao-06dez':1,'p360-gaza-sbeih-06dez':1,'p360-bigtechs-aprovada-03dez':1,'p360-fiscal-saude-educacao-03dez':1,'p360-mercado-03dez':1,'p360-ira-ormuz-03dez':1,'p360-ucrania-kyiv-03dez':1,'p360-gaza-forca-03dez':1,'p360-bigtechs-03dez':1,'p360-escala-5x2-03dez':1,'p360-mercado-02dez':1,'p360-ira-bloqueio-02dez':1,'p360-eisenkot-02dez':1,'p360-kim-xi-01dez':1,'p360-turquia-f35-01dez':1,'p360-pec-maioridade-02dez':1,'p360-lula-centrao-02dez':1,'p360-pib-02dez':1,'p360-bigtechs-02dez':1,'p360-ucrania-marnegro-27nov':1,'p360-macron-carne-26nov':1,'p360-russia-kyiv-26nov':1,'p360-trump-brasil-tarifas-25nov':1};
   function open(id){window.openArticle(id);}
   const mid=document.getElementById('frMid');
   if(mid){
@@ -3054,4 +3087,82 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 })();
 </script>
 
+<script>
+window.addEventListener('load',function(){
+  var MERC=[['p360-bitcoin-10dez','Cripto'],['p360-fed-09dez','Juros'],['p360-copom-09dez','Juros'],['p360-mercado-07dez','Bolsa e dólar'],['p360-mercado-04dez','Bolsa e dólar'],['p360-mercado-03dez','Bolsa e dólar'],['p360-mercado-02dez','Bolsa e dólar']].filter(function(x){return articles[x[0]];});
+  var LEADIMG={'p360-bitcoin-10dez':'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80'};
+  var ICON={'Cripto':'₿','Juros':'%','Bolsa e dólar':'📈'};
+  var CATS=['Todos','Bolsa e dólar','Juros','Cripto'];
+  var MES={jan:'janeiro',fev:'fevereiro',mar:'março',abr:'abril',mai:'maio',jun:'junho',jul:'julho',ago:'agosto',set:'setembro',out:'outubro',nov:'novembro',dez:'dezembro'};
+  var box=document.getElementById('mercList'), bar=document.getElementById('mercFilter'), cur='Todos';
+  if(!box||!bar||!MERC.length) return;
+  function count(c){return c==='Todos'?MERC.length:MERC.filter(function(x){return x[1]===c;}).length;}
+  function card(id,cat){
+    var a=articles[id], c=document.createElement('div');
+    c.className='feed-card'; c.dataset.id=id; c.setAttribute('role','button'); c.tabIndex=0;
+    c.addEventListener('click',function(){openArticle(id);});
+    c.addEventListener('keypress',function(e){if(e.key==='Enter')openArticle(id);});
+    var top=document.createElement('div'); top.className='fc-top';
+    var av=document.createElement('div'); av.className='fc-avatar'; av.style.background='var(--navy)'; av.textContent=ICON[cat]||'📈';
+    var who=document.createElement('span'); who.className='fc-cand'; who.textContent=cat;
+    var dot=document.createElement('span'); dot.className='fc-dot';
+    var tm=document.createElement('span'); tm.className='fc-time'; tm.textContent=a.date;
+    [av,who,dot,tm].forEach(function(n){top.appendChild(n);});
+    var h=document.createElement('p'); h.className='fc-headline'; h.textContent=a.title;
+    var bt=document.createElement('div'); bt.className='fc-bottom';
+    var sr=document.createElement('span'); sr.className='fc-source'; sr.textContent='● '+a.source;
+    var lk=document.createElement('span'); lk.className='fc-link'; lk.textContent='ler mais ↗';
+    bt.appendChild(sr); bt.appendChild(lk);
+    c.appendChild(top); c.appendChild(h); c.appendChild(bt);
+    return c;
+  }
+  function render(){
+    box.textContent='';
+    MERC.filter(function(x){return cur==='Todos'||x[1]===cur;}).forEach(function(x){box.appendChild(card(x[0],x[1]));});
+    if(window.p360AddNewTabButtons) window.p360AddNewTabButtons(box);
+    Array.prototype.forEach.call(bar.children,function(b){b.classList.toggle('active',b.dataset.r===cur);});
+  }
+  CATS.forEach(function(c){
+    if(c!=='Todos'&&count(c)===0) return;
+    var b=document.createElement('button'); b.type='button'; b.className='geo-chip'; b.dataset.r=c; b.textContent=c+' ('+count(c)+')';
+    b.addEventListener('click',function(){cur=c;render();}); bar.appendChild(b);
+  });
+  render();
+  // Destaque do Mercado (mesmo estilo do destaque do Feed)
+  var first=MERC[0], id=first[0], a=articles[id], slot=document.getElementById('mercLeadSlot');
+  var d=a.date.split(' '), data=d[0]+' de '+(MES[d[1]]||d[1])+' de '+d[2];
+  var txt=a.body[0]; if(txt.length>230){txt=txt.slice(0,230); txt=txt.slice(0,txt.lastIndexOf(' '))+'…';}
+  var el=document.createElement('article'); el.className='p360-hero nyt-geo'+(LEADIMG[id]?'':' no-img');
+  var copy=document.createElement('div'); copy.className='p360-hero-copy';
+  var ey=document.createElement('div'); ey.className='p360-eyebrow'; ey.textContent='Mercado · '+first[1]+' · '+data;
+  var h2=document.createElement('h2'); h2.textContent=a.title;
+  var pp=document.createElement('p'); pp.textContent=txt;
+  var mt=document.createElement('div'); mt.className='p360-hero-meta'; mt.textContent='Por Política 360º · Fonte: '+a.source;
+  var bt=document.createElement('button'); bt.type='button'; bt.className='p360-read'; bt.textContent='Leia a matéria completa';
+  [ey,h2,pp,mt,bt].forEach(function(n){copy.appendChild(n);}); el.appendChild(copy);
+  var im=document.createElement('div'); im.className='p360-hero-img'; im.setAttribute('role','img'); im.setAttribute('aria-label','Imagem ilustrativa');
+  if(LEADIMG[id]) im.style.backgroundImage='url('+LEADIMG[id]+')';
+  el.appendChild(im); el.addEventListener('click',function(){openArticle(id);});
+  slot.appendChild(el);
+
+  // Fontes usadas nas matérias (montado a partir das matérias publicadas)
+  var host=document.getElementById('srcUsed'); if(!host) return;
+  var by={}; Object.keys(articles).forEach(function(k){
+    if(k.indexOf('p360-')!==0) return; var x=articles[k]; if(!x.source||!x.url) return;
+    (by[x.source]=by[x.source]||[]).push(x);
+  });
+  var names=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b,'pt');});
+  var cnt=document.getElementById('srcCount'); if(cnt) cnt.textContent=names.length+' fontes';
+  names.forEach(function(n){
+    var det=document.createElement('details'); det.className='gloss-item';
+    var sm=document.createElement('summary'); sm.textContent=n+' — '+by[n].length+(by[n].length===1?' matéria':' matérias'); det.appendChild(sm);
+    var p=document.createElement('p');
+    by[n].forEach(function(x,i){
+      if(i) p.appendChild(document.createElement('br'));
+      var l=document.createElement('a'); l.href=x.url; l.target='_blank'; l.rel='noopener'; l.textContent=x.title+' ('+x.date+') ↗'; l.style.color='var(--tiffany-deep)'; p.appendChild(l);
+    });
+    det.appendChild(p); host.appendChild(det);
+  });
+});
+</script>
 </body></html>
